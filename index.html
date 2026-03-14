@@ -1,0 +1,284 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Flame, 
+  Ghost, 
+  Skull, 
+  Zap, 
+  Share2, 
+  Trash2, 
+  Terminal, 
+  Laugh,
+  ShieldAlert,
+  ChevronRight,
+  Trophy,
+  History,
+  Info
+} from 'lucide-react';
+
+const App = () => {
+  const [code, setCode] = useState('');
+  const [roastLevel, setRoastLevel] = useState(50);
+  const [isRoasting, setIsRoasting] = useState(false);
+  const [result, setResult] = useState(null);
+  const [stats, setStats] = useState({ totalRoasts: 124, survivorLevel: 'Junior Victim' });
+
+  const roastLevels = [
+    { label: 'Kuzenim Yazdı', color: 'bg-green-500', icon: <Laugh size={16} /> },
+    { label: 'Gerçekçi', color: 'bg-yellow-500', icon: <Zap size={16} /> },
+    { label: 'Acımasız', color: 'bg-orange-600', icon: <ShieldAlert size={16} /> },
+    { label: 'Terminatör', color: 'bg-red-700', icon: <Skull size={16} /> },
+  ];
+
+  const handleRoast = () => {
+    if (!code.trim()) return;
+    setIsRoasting(true);
+    setResult(null);
+    
+    // Simulate AI processing with logic based on roast level
+    setTimeout(() => {
+      const responses = [
+        "Bu kodu yazarken klavyeye kedi mi bastı? Yoksa bilinçli bir tercih mi?",
+        "Spagetti kod demiyorum, bu artık karbonhidrat koması.",
+        "StackOverflow'dan kopyalarken 'Select All' yapmayı unutmuşsun galiba.",
+        "Bu algoritma çalışıyor olabilir ama vicdanım el vermiyor.",
+        "Kodun o kadar karmaşık ki, içine 'if (true)' yazsan kimse fark etmez.",
+        "Kodun kokusu buraya kadar geldi, bir duş aldır istersen.",
+        "Senin 'clean code' anlayışın, odayı toplamak için her şeyi yatağın altına atmak gibi.",
+        "Bu değişken isimleriyle FBI bile seni bulamaz, tebrikler.",
+        "Gelecekteki halin bu kodu görse, seni geçmişte bulup engellerdi."
+      ];
+      
+      const randomRoast = responses[Math.floor(Math.random() * responses.length)];
+      setResult(randomRoast);
+      setIsRoasting(false);
+      setStats(prev => ({ ...prev, totalRoasts: prev.totalRoasts + 1 }));
+    }, 2000);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0a] text-neutral-100 font-mono selection:bg-red-500/30 overflow-x-hidden">
+      {/* Background Decorative Elements */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(220,38,38,0.05),transparent)]" />
+        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-50" />
+      </div>
+
+      {/* Header */}
+      <header className="sticky top-0 z-50 backdrop-blur-md border-b border-white/5 p-4 md:p-6">
+        <div className="max-w-6xl mx-auto flex justify-between items-center">
+          <div className="flex items-center gap-4">
+            <div className="p-2.5 bg-red-600 rounded-xl shadow-[0_0_25px_rgba(220,38,38,0.4)] rotate-3 hover:rotate-0 transition-transform">
+              <Flame className="text-white fill-white" size={24} />
+            </div>
+            <div>
+              <h1 className="text-xl md:text-2xl font-black tracking-tighter uppercase italic flex items-baseline">
+                Roast<span className="text-red-600">My</span>Code
+                <span className="ml-2 text-[10px] bg-red-600/20 text-red-500 px-1.5 py-0.5 rounded border border-red-500/20 not-italic">BETA</span>
+              </h1>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-4 md:gap-8 text-[10px] md:text-xs font-bold uppercase tracking-widest text-neutral-500">
+            <div className="hidden sm:flex items-center gap-2 bg-neutral-900 px-3 py-1.5 rounded-full border border-white/5">
+              <Trophy size={14} className="text-yellow-500" />
+              <span>{stats.survivorLevel}</span>
+            </div>
+            <a href="#" className="hover:text-red-500 transition-colors">Liderlik</a>
+            <a href="#" className="hover:text-red-500 transition-colors">API</a>
+          </div>
+        </div>
+      </header>
+
+      <main className="relative z-10 max-w-6xl mx-auto p-4 md:p-8 mt-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        {/* Left Column: Editor & Controls */}
+        <div className="lg:col-span-7 space-y-6">
+          {/* Main Editor */}
+          <div className="group bg-neutral-900 border border-white/5 rounded-3xl overflow-hidden shadow-2xl transition-all hover:border-red-500/30">
+            <div className="bg-neutral-800/40 p-4 flex items-center justify-between border-b border-white/5">
+              <div className="flex items-center gap-3">
+                <div className="flex gap-1.5">
+                  <div className="w-3 h-3 rounded-full bg-red-500/40" />
+                  <div className="w-3 h-3 rounded-full bg-yellow-500/40" />
+                  <div className="w-3 h-3 rounded-full bg-green-500/40" />
+                </div>
+                <div className="h-4 w-[1px] bg-white/10 mx-1" />
+                <span className="text-[11px] text-neutral-400 font-bold tracking-tight">victim_logic.js</span>
+              </div>
+              <div className="text-[10px] text-neutral-600 bg-black/20 px-2 py-1 rounded">UTF-8</div>
+            </div>
+            
+            <div className="relative">
+              <div className="absolute left-0 top-0 bottom-0 w-12 bg-black/20 border-r border-white/5 flex flex-col items-center pt-6 text-[10px] text-neutral-700 select-none">
+                {Array.from({length: 15}).map((_, i) => <span key={i} className="leading-6">{i + 1}</span>)}
+              </div>
+              <textarea
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                placeholder="// Buraya o utanç verici kodunu yapıştır ve gerçeklerle yüzleş..."
+                className="w-full h-[400px] bg-transparent pl-16 pr-6 py-6 outline-none resize-none text-sm text-indigo-300 font-mono leading-6 placeholder:text-neutral-700"
+              />
+            </div>
+          </div>
+
+          {/* Settings Card */}
+          <div className="bg-neutral-900/50 backdrop-blur-sm border border-white/5 rounded-3xl p-6 md:p-8">
+            <div className="flex justify-between items-center mb-8">
+              <div className="flex items-center gap-2">
+                <ShieldAlert size={18} className="text-red-500" />
+                <h3 className="text-xs font-black uppercase tracking-widest text-neutral-400">Tokat Şiddeti</h3>
+              </div>
+              <span className="text-red-500 font-black text-xl tabular-nums">{roastLevel}%</span>
+            </div>
+            
+            <div className="relative h-12 flex items-center">
+              <div className="absolute inset-0 bg-neutral-800 h-1.5 my-auto rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-gradient-to-r from-green-500 via-yellow-500 to-red-600 transition-all duration-300" 
+                  style={{ width: `${roastLevel}%` }}
+                />
+              </div>
+              <input 
+                type="range" 
+                min="0" max="100" 
+                value={roastLevel}
+                onChange={(e) => setRoastLevel(e.target.value)}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+              />
+              <div 
+                className="absolute w-6 h-6 bg-white rounded-full shadow-xl border-4 border-red-600 pointer-events-none transition-all duration-75"
+                style={{ left: `calc(${roastLevel}% - 12px)` }}
+              />
+            </div>
+            
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+              {roastLevels.map((lvl, idx) => {
+                const isActive = (idx * 33) <= roastLevel && roastLevel <= ((idx + 1) * 33);
+                return (
+                  <div 
+                    key={idx} 
+                    className={`flex flex-col items-center gap-3 p-3 rounded-2xl border transition-all ${
+                      isActive ? 'bg-white/5 border-white/10 scale-105' : 'border-transparent opacity-30 grayscale'
+                    }`}
+                  >
+                    <div className={`p-2.5 rounded-xl ${lvl.color} text-white shadow-lg`}>
+                      {lvl.icon}
+                    </div>
+                    <span className="text-[10px] uppercase font-black tracking-tighter text-center">{lvl.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Results & Social */}
+        <div className="lg:col-span-5 space-y-6">
+          <button
+            onClick={handleRoast}
+            disabled={isRoasting || !code}
+            className={`w-full py-8 rounded-3xl font-black text-xl uppercase italic transition-all transform hover:-translate-y-1 active:scale-[0.98] flex flex-col items-center justify-center gap-2 overflow-hidden group relative ${
+              isRoasting ? 'bg-neutral-800 cursor-wait' : 'bg-red-600 hover:bg-red-500 shadow-[0_15px_40px_rgba(220,38,38,0.25)]'
+            }`}
+          >
+            {isRoasting ? (
+              <div className="flex flex-col items-center gap-3">
+                <Ghost className="animate-bounce" />
+                <span className="text-sm tracking-widest animate-pulse">EGO PARÇALANIYOR...</span>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center gap-3">
+                  KODUMU REZİL ET <ChevronRight className="group-hover:translate-x-2 transition-transform" />
+                </div>
+                <span className="text-[10px] opacity-60 normal-case not-italic font-medium">Geri dönüşü yoktur, üzülebilirsin.</span>
+              </>
+            )}
+          </button>
+
+          {/* AI Result Card */}
+          <div className={`min-h-[250px] bg-gradient-to-br from-neutral-900 to-black border border-white/5 rounded-3xl p-8 relative transition-all duration-700 ${result ? 'opacity-100 scale-100' : 'opacity-40 grayscale blur-[2px]'}`}>
+            {!result && !isRoasting && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+                <Info size={32} className="text-neutral-700 mb-4" />
+                <p className="text-xs text-neutral-600 uppercase font-bold tracking-widest leading-relaxed">
+                  Eleştiri almak için yukarıdaki <br/>kırmızı butona basman gerekiyor.
+                </p>
+              </div>
+            )}
+            
+            {result && (
+              <div className="animate-in fade-in zoom-in duration-500">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="p-2 bg-red-600/10 text-red-500 rounded-lg">
+                    <Skull size={20} />
+                  </div>
+                  <h4 className="text-xs font-black uppercase tracking-[0.2em] text-red-500">
+                    AI'NIN SERT TOKADI
+                  </h4>
+                </div>
+                
+                <blockquote className="text-xl md:text-2xl italic leading-relaxed text-white font-medium mb-8">
+                  "{result}"
+                </blockquote>
+                
+                <div className="grid grid-cols-2 gap-3">
+                  <button className="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest transition-all group">
+                    <Share2 size={14} className="group-hover:text-red-500" /> REZİL OL
+                  </button>
+                  <button 
+                    onClick={() => setResult(null)}
+                    className="bg-white/5 hover:bg-white/10 border border-white/10 p-4 rounded-2xl flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest transition-all text-neutral-500 hover:text-white"
+                  >
+                    <Trash2 size={14} /> TEMİZLE
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Stats & Activity */}
+          <div className="bg-neutral-900 border border-white/5 rounded-3xl p-6">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 flex items-center gap-2">
+                <History size={14} /> Global Rezaletler
+              </h3>
+              <span className="text-[10px] text-green-500 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" /> CANLI
+              </span>
+            </div>
+            
+            <div className="space-y-4">
+              {[
+                { user: 'dark_dev', msg: 'PHP koduyla dalga geçildi.', time: '2dk önce' },
+                { user: 'juni0r_k', msg: 'Junior hatası yüzünden linçlendi.', time: '5dk önce' },
+                { user: 'pro_coder', msg: 'Spagetti kod tespiti yapıldı.', time: '12dk önce' }
+              ].map((log, i) => (
+                <div key={i} className="group flex justify-between items-start text-[11px] border-b border-white/5 pb-3 last:border-0">
+                  <div>
+                    <span className="text-red-500 font-bold hover:underline cursor-pointer">@{log.user}</span>
+                    <p className="text-neutral-400 mt-1">{log.msg}</p>
+                  </div>
+                  <span className="text-[9px] text-neutral-700 whitespace-nowrap">{log.time}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer className="max-w-6xl mx-auto p-12 text-center">
+        <div className="flex justify-center gap-8 mb-4 text-neutral-700">
+          <Terminal size={18} />
+          <Ghost size={18} />
+          <Flame size={18} />
+        </div>
+        <p className="text-neutral-600 text-[10px] uppercase tracking-[0.3em]">
+          Kodunuzu eleştiriyoruz, kalbinizi değil. <br className="md:hidden"/> &copy; 2024 RoastMyCode Labs.
+        </p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
